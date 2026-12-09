@@ -6,15 +6,12 @@ DB_PATH = Path(__file__).resolve().parent / "portmind.db"
 
 
 def get_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False, timeout=10.0)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db(force_reset: bool = False) -> None:
-    if force_reset and DB_PATH.exists():
-        DB_PATH.unlink()
-
     conn = get_connection()
     cur = conn.cursor()
 
@@ -143,6 +140,21 @@ def init_db(force_reset: bool = False) -> None:
         );
         """
     )
+
+    if force_reset:
+        for tbl in (
+            "docks",
+            "ships",
+            "cranes",
+            "vehicles",
+            "drivers",
+            "warehouses",
+            "containers",
+            "dispatches",
+            "maintenance_logs",
+            "alerts",
+        ):
+            cur.execute(f"DELETE FROM {tbl}")
 
     # Check if already seeded
     cur.execute("SELECT COUNT(*) FROM docks")
