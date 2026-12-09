@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Build outputs
+frontend/dist/
+
+# Local SQLite database (auto-created & seeded on startup)
+backend/*.db
+*.sqlite
+*.sqlite3
+
+# Environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
